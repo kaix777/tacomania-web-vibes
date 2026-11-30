@@ -1,18 +1,34 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, Flame, Music2, Instagram } from "lucide-react";
+import {
+  ArrowRight,
+  Flame,
+  Music2,
+  Instagram,
+  Phone,
+  Bike,
+  Sparkles,
+} from "lucide-react";
 import heroImg from "@/assets/taco-real-1.jpg";
 import logo from "@/assets/logo.png";
-import { favorites } from "@/data/menu";
+import { BUSINESS, favorites, menuSections } from "@/data/menu";
 import { ProductDialog, type Product } from "@/components/ProductDialog";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Tacomania — Tacos franceses con mucho queso" },
-      { name: "description", content: "Tacos franceses XXL: rápidos, potentes y con queso fundido. Por la noche y por el día." },
-      { property: "og:title", content: "Tacomania — Tacos franceses" },
-      { property: "og:description", content: "Los mejores tacos franceses de la ciudad." },
+      { title: "Tacomanía — Sabor en cada bocado" },
+      {
+        name: "description",
+        content:
+          "Tacos franceses, hamburguesas, perritos, pizzas y patatas en Torremolinos. Hacemos pedidos a domicilio. Por la noche y por el día.",
+      },
+      { property: "og:title", content: "Tacomanía — Sabor en cada bocado" },
+      {
+        property: "og:description",
+        content:
+          "Los mejores tacos franceses, hamburguesas, perritos y pizzas de Torremolinos.",
+      },
     ],
   }),
   component: Index,
@@ -25,17 +41,23 @@ function Index() {
       {/* HERO */}
       <section className="relative overflow-hidden bg-black text-white">
         <div className="absolute inset-0 opacity-50">
-          <img src={heroImg} alt="" width={1920} height={1080} className="h-full w-full object-cover" />
+          <img
+            src={heroImg}
+            alt=""
+            width={1920}
+            height={1080}
+            className="h-full w-full object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/30" />
         </div>
         <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-primary blur-3xl opacity-40" />
-        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:py-20 md:py-32 grid md:grid-cols-2 gap-8 md:gap-10 items-center">
+        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:py-20 md:py-28 grid md:grid-cols-2 gap-8 md:gap-10 items-center">
           {/* Logo on top for mobile, on the right for desktop */}
           <div className="relative flex md:hidden justify-center order-1">
             <div className="absolute inset-0 rounded-full bg-primary blur-3xl opacity-50" />
             <img
               src={logo}
-              alt="Logo de Tacomania"
+              alt="Logo de Tacomanía"
               width={400}
               height={400}
               className="relative w-56 sm:w-72 drop-shadow-[0_20px_60px_rgba(255,40,40,0.5)]"
@@ -43,32 +65,35 @@ function Index() {
           </div>
           <div className="order-2 md:order-1 text-center md:text-left">
             <span className="inline-flex items-center gap-2 rounded-full bg-primary/20 backdrop-blur border border-primary/40 px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary">
-              <Flame size={14} /> French tacos · Street food
+              <Flame size={14} /> {BUSINESS.slogan}
             </span>
             <h1 className="mt-4 font-display text-6xl sm:text-7xl md:text-9xl leading-[0.85] text-primary drop-shadow-[0_4px_30px_rgba(255,40,40,0.5)]">
-              TACO<br />MANIA
+              TACO
+              <br />
+              MANÍA
             </h1>
             <p className="mt-4 text-base sm:text-lg md:text-xl font-semibold max-w-md mx-auto md:mx-0">
-              Los mejores tacos franceses de la ciudad.
+              Tacos franceses, hamburguesas, perritos y pizzas recién hechos.
             </p>
             <p className="mt-2 text-sm md:text-base opacity-80 max-w-md mx-auto md:mx-0">
-              Por la noche y por el día. Comida rápida, potente y con muchísimo queso fundido.
+              {BUSINESS.tagline}. Comida rápida, potente y con muchísimo queso fundido en Torremolinos.
             </p>
             <div className="mt-6 md:mt-8 flex flex-wrap gap-3 justify-center md:justify-start">
               <Link
                 to="/carta"
                 className="group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 sm:px-7 py-3 sm:py-3.5 font-bold uppercase text-sm tracking-wide hover:bg-primary-glow hover:scale-105 active:scale-100 transition-all shadow-glow"
               >
-                Ver carta
-                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                Ver nueva carta
+                <ArrowRight
+                  size={18}
+                  className="group-hover:translate-x-1 transition-transform"
+                />
               </Link>
               <a
-                href="https://www.tiktok.com/@tacomania.to"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={BUSINESS.phoneHref}
                 className="inline-flex items-center gap-2 rounded-full border-2 border-white/40 px-6 py-3 font-bold uppercase text-sm tracking-wide hover:border-primary hover:text-primary transition-colors"
               >
-                <Music2 size={18} /> TikTok
+                <Phone size={18} /> {BUSINESS.phoneDisplay}
               </a>
             </div>
           </div>
@@ -76,7 +101,7 @@ function Index() {
             <div className="absolute inset-0 rounded-full bg-primary blur-3xl opacity-50" />
             <img
               src={logo}
-              alt="Logo de Tacomania"
+              alt="Logo de Tacomanía"
               width={520}
               height={520}
               className="relative w-full max-w-md drop-shadow-[0_20px_60px_rgba(255,40,40,0.5)]"
@@ -85,32 +110,89 @@ function Index() {
         </div>
       </section>
 
-      {/* QUÉ ES UN TACO FRANCÉS */}
+      {/* BANNER DOMICILIO Y MENÚ */}
+      <section className="border-b border-primary/20 bg-secondary">
+        <div className="mx-auto max-w-6xl px-4 py-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-primary/15 text-primary">
+              <Bike size={20} />
+            </span>
+            <div>
+              <p className="font-bold text-sm uppercase tracking-wider">
+                {BUSINESS.deliveryText}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Pide al {BUSINESS.phoneDisplay} o recógelo en {BUSINESS.addressLine1}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-primary/15 text-primary">
+              <Sparkles size={20} />
+            </span>
+            <div>
+              <p className="font-bold text-sm uppercase tracking-wider text-primary">
+                Cualquier plato Menú {BUSINESS.menuUpgradePrice}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Añade patatas fritas y bebida a tu pedido
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* QUÉ ES UN TACO FRANCÉS + CATEGORÍAS */}
       <section className="mx-auto max-w-6xl px-4 py-16 md:py-24">
         <div className="grid md:grid-cols-2 gap-10 items-center">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-primary">¿Qué es?</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-primary">
+              ¿Qué es?
+            </span>
             <h2 className="mt-2 font-display text-4xl md:text-5xl">
               El <span className="text-primary">taco francés</span>, explicado
             </h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">
-              Olvida lo que sabes del taco mexicano. El <strong className="text-foreground">taco francés</strong> es
-              una tortilla de trigo rellena con carne a elegir, patatas fritas, queso fundido y salsas. Se cierra
-              como un sobre y se prensa en plancha hasta quedar crujiente por fuera y cremoso por dentro.
+              Olvida lo que sabes del taco mexicano. El{" "}
+              <strong className="text-foreground">taco francés</strong> es una
+              tortilla de trigo rellena con carne a elegir, patatas fritas, queso
+              fundido y salsas. Se cierra como un sobre y se prensa en plancha
+              hasta quedar crujiente por fuera y cremoso por dentro.
             </p>
             <p className="mt-3 text-muted-foreground leading-relaxed">
-              Nació en Lyon, conquistó TikTok y ahora está aquí, listo para volverte adicto.
+              Y ahora además con nuestra nueva carta de{" "}
+              <strong className="text-foreground">
+                hamburguesas, perritos, pizzas artesanas y complementos
+              </strong>
+              .
             </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {menuSections.map((s) => (
+                <Link
+                  key={s.id}
+                  to="/carta"
+                  hash={s.id}
+                  className="rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider hover:border-primary hover:text-primary transition-colors"
+                >
+                  {s.title}
+                </Link>
+              ))}
+            </div>
           </div>
           <div className="grid grid-cols-3 gap-3">
             {[
-              { n: "+15", l: "Combos" },
+              { n: "7", l: "Secciones" },
+              { n: "+3€", l: "Hazlo Menú" },
               { n: "100%", l: "Queso" },
-              { n: "5min", l: "Plancha" },
             ].map((s) => (
-              <div key={s.l} className="rounded-2xl bg-card border border-primary/30 p-4 text-center shadow-card">
+              <div
+                key={s.l}
+                className="rounded-2xl bg-card border border-primary/30 p-4 text-center shadow-card"
+              >
                 <div className="font-display text-3xl text-primary">{s.n}</div>
-                <div className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">{s.l}</div>
+                <div className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">
+                  {s.l}
+                </div>
               </div>
             ))}
           </div>
@@ -122,10 +204,17 @@ function Index() {
         <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
           <div className="flex items-end justify-between flex-wrap gap-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-primary">Top ventas</span>
-              <h2 className="mt-2 font-display text-4xl md:text-5xl">Nuestros favoritos</h2>
+              <span className="text-xs font-bold uppercase tracking-widest text-primary">
+                Top ventas y novedades
+              </span>
+              <h2 className="mt-2 font-display text-4xl md:text-5xl">
+                Nuestros favoritos
+              </h2>
             </div>
-            <Link to="/carta" className="text-sm font-semibold text-primary hover:underline">
+            <Link
+              to="/carta"
+              className="text-sm font-semibold text-primary hover:underline"
+            >
               Ver carta completa →
             </Link>
           </div>
@@ -134,10 +223,19 @@ function Index() {
               <button
                 type="button"
                 key={t.name}
-                onClick={() => setSelected({ name: t.name, description: t.description, price: t.price, image: t.image })}
+                onClick={() =>
+                  setSelected({
+                    name: t.name,
+                    description: t.description,
+                    price: t.price,
+                    image: t.image,
+                    tag: t.tag,
+                    canBeMenu: t.canBeMenu,
+                  })
+                }
                 className="group text-left rounded-3xl overflow-hidden bg-card border border-border shadow-card hover:-translate-y-1 hover:border-primary hover:shadow-glow transition-all duration-300 cursor-pointer"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-black">
+                <div className="relative aspect-[4/3] overflow-hidden bg-black">
                   <img
                     src={t.image}
                     alt={t.name}
@@ -146,15 +244,22 @@ function Index() {
                     loading="lazy"
                     className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
+                  {t.tag && (
+                    <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-primary text-primary-foreground px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider shadow-glow">
+                      <Flame size={11} /> {t.tag}
+                    </span>
+                  )}
                 </div>
                 <div className="p-5">
                   <div className="flex items-center justify-between gap-3">
                     <h3 className="font-display text-2xl">{t.name}</h3>
-                    <span className="rounded-full bg-primary text-primary-foreground px-3 py-1 text-sm font-bold">
+                    <span className="rounded-full bg-primary text-primary-foreground px-3 py-1 text-sm font-bold shrink-0">
                       {t.price}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm text-muted-foreground">{t.description}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {t.description}
+                  </p>
                 </div>
               </button>
             ))}
@@ -169,21 +274,25 @@ function Index() {
             <Music2 size={32} />
             <Instagram size={32} />
           </div>
-          <h2 className="font-display text-4xl md:text-5xl">Síguenos en redes</h2>
+          <h2 className="font-display text-4xl md:text-5xl">
+            Síguenos en redes
+          </h2>
           <p className="mt-3 max-w-xl mx-auto opacity-90">
-            Mira nuestros tacos en acción: queso derritiéndose, planchas humeantes y mucho ASMR.
+            Mira nuestros tacos, hamburguesas y perritos en acción: queso derritiéndose, planchas humeantes y mucho ASMR.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <a
               href="https://www.tiktok.com/@tacomania.to"
-              target="_blank" rel="noopener noreferrer"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-black text-white px-6 py-3 font-bold uppercase text-sm tracking-wide hover:scale-105 transition-transform"
             >
               <Music2 size={18} /> TikTok
             </a>
             <a
               href="https://www.instagram.com/tacomania.to"
-              target="_blank" rel="noopener noreferrer"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-white text-black px-6 py-3 font-bold uppercase text-sm tracking-wide hover:scale-105 transition-transform"
             >
               <Instagram size={18} /> Instagram
@@ -191,7 +300,10 @@ function Index() {
           </div>
         </div>
       </section>
-      <ProductDialog product={selected} onOpenChange={(o) => !o && setSelected(null)} />
+      <ProductDialog
+        product={selected}
+        onOpenChange={(o) => !o && setSelected(null)}
+      />
     </>
   );
 }

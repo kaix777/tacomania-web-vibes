@@ -1,419 +1,149 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Flame,
   ArrowRight,
   Pizza,
-  IceCreamCone,
   GlassWater,
   Utensils,
   Sparkles,
+  Beef,
+  Sandwich,
+  Search,
+  X,
+  Phone,
+  Bike,
 } from "lucide-react";
 import logo from "@/assets/logo.png";
-
-// Tacos
-import tacoPollo from "@/assets/taco-pollo.jpg";
-import tacoTernera from "@/assets/taco-ternera.jpg";
-import tacoMixto from "@/assets/taco-mixto.jpg";
-import tacoShawarma from "@/assets/taco-shawarma.jpg";
-import tacoFrankfurt from "@/assets/taco-frankfurt.jpg";
-import tacoCordon from "@/assets/taco-cordon.jpg";
-import tacoTenders from "@/assets/taco-tenders.jpg";
-import tacoNuggets from "@/assets/taco-nuggets.jpg";
-import shawarmaWrap from "@/assets/shawarma-wrap.jpg";
-import tenders from "@/assets/tenders.jpg";
-import nuggets from "@/assets/nuggets.jpg";
-
-// Pizzas
-import pizzaMargarita from "@/assets/pizza.jpg";
-import pizzaPepperoni from "@/assets/pizza-pepperoni.jpg";
-import pizzaQuesos from "@/assets/pizza-quesos.jpg";
-import pizzaBbq from "@/assets/pizza-bbq.jpg";
-import pizzaTuna from "@/assets/pizza-tuna.jpg";
-import pizzaProsciutto from "@/assets/pizza-prosciutto.jpg";
-import pizzaCarbonara from "@/assets/pizza-carbonara.jpg";
-
-// Patatas / Arroz
-import fries from "@/assets/fries.jpg";
-import kapsalon from "@/assets/kapsalon.jpg";
-import kebabPlate from "@/assets/kebab-plate.jpg";
-import salchipapas from "@/assets/salchipapas.jpg";
-import rice from "@/assets/rice.jpg";
-
-// Patatas por tamaño
-import friesS from "@/assets/fries-s.jpg";
-import friesM from "@/assets/fries-m.jpg";
-import friesL from "@/assets/fries-l.jpg";
-
-// Arroz por tamaño
-import riceS from "@/assets/rice-s.jpg";
-import riceM from "@/assets/rice-m.jpg";
-import riceL from "@/assets/rice-l.jpg";
-
-// Extras / Postres / Bebidas
-import supercombo from "@/assets/supercombo.jpg";
-import sauces from "@/assets/sauces.jpg";
-import milkshake from "@/assets/milkshake.jpg";
-import cake from "@/assets/cake.jpg";
-import water from "@/assets/water.jpg";
-import soda from "@/assets/soda.jpg";
-import beer from "@/assets/beer.jpg";
-import wings from "@/assets/wings.jpg"; // NUEVA IMAGEN
+import {
+  BUSINESS,
+  menuSections,
+  type MenuCategoryId,
+  type MenuExtra,
+  type MenuGroup,
+  type MenuItem,
+  type MenuSectionData,
+} from "@/data/menu";
+import { ProductDialog, type Product } from "@/components/ProductDialog";
 
 export const Route = createFileRoute("/carta")({
   head: () => ({
     meta: [
-      { title: "Carta — TACOMANIA" },
+      { title: "Carta — TACOMANÍA" },
       {
         name: "description",
         content:
-          "Carta completa de Tacomanía: tacos franceses, pizzas artesanas, patatas, arroces, postres y bebidas. Recién hechos al momento.",
+          "Carta completa de Tacomanía: tacos franceses, hamburguesas, perritos, pizzas, complementos, patatas y bebidas. Hacemos pedidos a domicilio.",
       },
-      { property: "og:title", content: "Carta — TACOMANIA" },
+      { property: "og:title", content: "Carta — TACOMANÍA" },
       {
         property: "og:description",
-        content: "Tacos, pizzas y mucho más, preparados al momento.",
+        content:
+          "Tacos, hamburguesas, perritos, pizzas y mucho más. Cualquier plato en menú por +3 €.",
       },
     ],
   }),
   component: Carta,
 });
 
-type Item = {
-  name: string;
-  desc?: string;
-  price?: string;
-  image: string;
-  tag?: string;
+const SECTION_ICONS: Record<
+  MenuCategoryId,
+  React.ComponentType<{ className?: string; size?: number }>
+> = {
+  tacos: Flame,
+  hamburguesas: Beef,
+  perritos: Sandwich,
+  pizzas: Pizza,
+  complementos: Sparkles,
+  patatas: Utensils,
+  bebidas: GlassWater,
 };
-type Group = { title?: string; items: Item[] };
-type Extra = { title: string; lines: string[] };
-type Section = {
-  id: string;
-  number: string;
-  title: string;
-  kicker: string;
-  intro?: string;
-  Icon: React.ComponentType<{ className?: string; size?: number }>;
-  groups: Group[];
-  extras?: Extra[];
-};
-
-const sections: Section[] = [
-  {
-    id: "tacos",
-    number: "01",
-    title: "Tacos",
-    kicker: "Estilo French Taco",
-    Icon: Flame,
-    intro:
-      "Tortilla prensada en plancha, queso fundido, patatas dentro y nuestras salsas de la casa.",
-    groups: [
-      {
-        items: [
-          {
-            name: "Taco Pollo",
-            price: "6,50 €",
-            desc: "Pollo marinado, patatas, queso, salsa andalouse, salsa Tacomanía.",
-            image: tacoPollo,
-          },
-          {
-            name: "Taco Ternera",
-            price: "7,50 €",
-            tag: "Top",
-            desc: "Ternera, patatas, queso, salsa andalouse, salsa Tacomanía.",
-            image: tacoTernera,
-          },
-          {
-            name: "Taco Mixto",
-            price: "7,00 €",
-            desc: "Pollo marinado, ternera, patatas, queso, salsa andalouse, salsa Tacomanía.",
-            image: tacoMixto,
-          },
-          {
-            name: "Taco Shawarma",
-            price: "6,00 €",
-            tag: "Top",
-            desc: "Carne shawarma, patatas, queso, salsa de yogur, salsa Tacomanía, salsa andalouse.",
-            image: tacoShawarma,
-          },
-          {
-            name: "Taco Frankfurt",
-            price: "6,50 €",
-            desc: "Salchicha, ternera, patatas, queso, cebolla crispy, salsa rosa, salsa Tacomanía.",
-            image: tacoFrankfurt,
-          },
-          {
-            name: "Taco Cordon Bleu",
-            price: "6,50 €",
-            desc: "Cordon bleu, jamón, patatas, queso, salsa andalouse, salsa Tacomanía.",
-            image: tacoCordon,
-          },
-          {
-            name: "Taco Tenders",
-            price: "6,00 €",
-            desc: "Pollo crispy, patatas, queso, salsa andalouse, salsa Tacomanía.",
-            image: tacoTenders,
-          },
-          {
-            name: "Taco Nuggets",
-            price: "6,00 €",
-            desc: "Nuggets, patatas, queso, salsa andalouse, salsa Tacomanía.",
-            image: tacoNuggets,
-          },
-        ],
-      },
-      {
-        title: "También por aquí",
-        items: [
-          {
-            name: "Shawarma Clásico",
-            price: "4,50 €",
-            desc: "El de toda la vida: pan caliente, carne especiada, verduras y salsa.",
-            image: shawarmaWrap,
-          },
-        ],
-      },
-    ],
-    extras: [
-      {
-        title: "Personaliza tu taco",
-        lines: [
-          "Salsas aparte: Argelina · Brazil · Samurái · Cheddar · Yogur · Rosa.",
-          "Tamaño L: +2,00 €  ·  Tamaño XL: +4,00 €",
-          "Ingredientes aparte: +1,00 €",
-        ],
-      },
-    ],
-  },
-  {
-    id: "pizzas",
-    number: "02",
-    title: "Pizzas",
-    kicker: "Masa fina y crujiente",
-    Icon: Pizza,
-    intro: "Horneadas al momento. Clásicas italianas y nuestras especialidades.",
-    groups: [
-      {
-        title: "Clásicas",
-        items: [
-          { name: "Margarita", price: "6,00 €", image: pizzaMargarita },
-          { name: "Prosciutto", price: "7,00 €", image: pizzaProsciutto },
-          { name: "Prosciutto e Fungi", price: "7,50 €", image: pizzaProsciutto },
-          { name: "Pepperoni", price: "7,00 €", image: pizzaPepperoni },
-          { name: "Shawarma", price: "7,00 €", image: pizzaBbq },
-          { name: "Shawarma y Pimientos", price: "7,50 €", image: pizzaBbq },
-          { name: "4 Quesos", price: "7,50 €", image: pizzaQuesos },
-          { name: "Atún y Cebolla", price: "7,00 €", image: pizzaTuna },
-          { name: "Frankfurt", price: "7,00 €", image: pizzaPepperoni },
-        ],
-      },
-      {
-        title: "Especialidades",
-        items: [
-          {
-            name: "Tacomanía",
-            price: "9,00 €",
-            tag: "Top",
-            desc: "Pollo marinado, ternera, salsa andalouse.",
-            image: pizzaBbq,
-          },
-          {
-            name: "Barbacoa",
-            price: "8,50 €",
-            desc: "Carne picada, salchicha, jamón, salsa barbacoa.",
-            image: pizzaBbq,
-          },
-          {
-            name: "Campera",
-            price: "8,00 €",
-            desc: "Huevo, carne picada.",
-            image: pizzaCarbonara,
-          },
-          { name: "Carbonara", price: "8,00 €", image: pizzaCarbonara },
-        ],
-      },
-    ],
-  },
-  {
-    id: "patatas",
-    number: "03",
-    title: "Patatas y platos",
-    kicker: "Crujientes y cargadas",
-    Icon: Utensils,
-    groups: [
-      {
-        items: [
-          {
-            name: "Ración simple",
-            price: "2,50 €",
-            desc: "Crujientes, recién hechas.",
-            image: fries,
-          },
-          {
-            name: "Kapsalon",
-            price: "6,50 €",
-            tag: "Top",
-            desc: "Patatas, kebab, queso fundido y salsas.",
-            image: kapsalon,
-          },
-          {
-            name: "Plato Kebab",
-            price: "6,50 €",
-            desc: "Patatas, kebab y verduras.",
-            image: kebabPlate,
-          },
-          {
-            name: "Salchipapas",
-            price: "6,00 €",
-            desc: "Patatas, salchicha, ketchup y mayonesa.",
-            image: salchipapas,
-          },
-        ],
-      },
-      {
-        title: "Crea tus patatas",
-        items: [
-          {
-            name: "Tamaño S",
-            price: "4,00 €",
-            desc: "1 salsa · 1 topping.",
-            image: friesS,
-          },
-          {
-            name: "Tamaño M",
-            price: "6,00 €",
-            desc: "2 salsas · 2 toppings.",
-            image: friesM,
-          },
-          {
-            name: "Tamaño L",
-            price: "8,00 €",
-            desc: "3 salsas · 3 toppings.",
-            image: friesL,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "arroz",
-    number: "04",
-    title: "Arroz",
-    kicker: "Crea tu arroz",
-    Icon: Utensils,
-    intro: "Elige tu tamaño y combínalo con tus salsas y toppings favoritos.",
-    groups: [
-      {
-        items: [
-          {
-            name: "Tamaño S",
-            price: "5,00 €",
-            desc: "1 salsa y 1 topping a elegir.",
-            image: riceS,
-          },
-          {
-            name: "Tamaño M",
-            price: "7,00 €",
-            desc: "2 salsas y 2 toppings a elegir.",
-            image: riceM,
-          },
-          {
-            name: "Tamaño L",
-            price: "9,00 €",
-            desc: "3 salsas y 3 toppings a elegir.",
-            image: riceL,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "extras",
-    number: "05",
-    title: "Extras y complementos",
-    kicker: "Para acompañar",
-    Icon: Sparkles,
-    groups: [
-      {
-        items: [
-          {
-            name: "Supercombo",
-            price: "10,00 €",
-            tag: "Top",
-            desc: "Nuggets, tenders, palos de queso, alitas, patatas, carne a elegir y dos salsas.",
-            image: supercombo,
-          },
-          {
-            name: "Completa tu comida a menú",
-            price: "3,00 €",
-            desc: "Incluye patatas y bebida.",
-            image: fries,
-          },
-          {
-            name: "Completa tu menú con entrante",
-            price: "2,50 €",
-            desc: "A elegir entre nuggets, tenders, palos de queso o alitas.",
-            image: wings, // antes: sauces
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "postres",
-    number: "06",
-    title: "Postres",
-    kicker: "Para terminar",
-    Icon: IceCreamCone,
-    groups: [
-      {
-        items: [
-          {
-            name: "Batidos",
-            price: "4,00 €",
-            desc: "Consulta nuestros sabores del día.",
-            image: milkshake,
-          },
-          {
-            name: "Tartas del día",
-            price: "3,00 €",
-            desc: "Pregúntanos por las tartas disponibles.",
-            image: cake,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "bebidas",
-    number: "07",
-    title: "Bebidas",
-    kicker: "Refresca",
-    Icon: GlassWater,
-    groups: [
-      {
-        items: [
-          { name: "Agua", price: "1,50 €", image: water },
-          { name: "Refresco", price: "2,00 €", image: soda },
-          { name: "Cerveza", price: "2,00 €", image: beer },
-        ],
-      },
-    ],
-  },
-];
 
 function Carta() {
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<Product | null>(null);
+
+  const normalizedQuery = query.trim().toLowerCase();
+
+  const filteredSections = useMemo(() => {
+    if (!normalizedQuery) return menuSections;
+    return menuSections
+      .map((section) => {
+        const sectionMatches =
+          section.title.toLowerCase().includes(normalizedQuery) ||
+          section.kicker.toLowerCase().includes(normalizedQuery);
+
+        const groups = section.groups
+          .map((group) => ({
+            ...group,
+            items: sectionMatches
+              ? group.items
+              : group.items.filter(
+                  (item) =>
+                    item.name.toLowerCase().includes(normalizedQuery) ||
+                    (item.desc?.toLowerCase().includes(normalizedQuery) ?? false) ||
+                    (item.tag?.toLowerCase().includes(normalizedQuery) ?? false)
+                ),
+          }))
+          .filter((group) => group.items.length > 0);
+
+        if (groups.length === 0) return null;
+        return { ...section, groups };
+      })
+      .filter((s): s is MenuSectionData => s !== null);
+  }, [normalizedQuery]);
+
+  const handleSelectItem = (item: MenuItem) => {
+    setSelected({
+      name: item.name,
+      description:
+        item.desc ?? "Recién preparado al momento con ingredientes de primera.",
+      price: item.price,
+      image: item.image,
+      tag: item.tag,
+      canBeMenu: item.canBeMenu,
+    });
+  };
+
   return (
     <>
       <Hero />
-      <TabsNav />
-      <main className="mx-auto max-w-7xl px-4 pb-24 space-y-24 md:space-y-32">
-        {sections.map((s) => (
-          <MenuSection key={s.id} section={s} />
-        ))}
+      <PromoStrip />
+      <TabsNav query={query} onQueryChange={setQuery} />
+      <main className="mx-auto max-w-7xl px-4 py-12 pb-24 space-y-20 md:space-y-28">
+        {filteredSections.length > 0 ? (
+          filteredSections.map((s) => (
+            <MenuSection
+              key={s.id}
+              section={s}
+              onSelectItem={handleSelectItem}
+            />
+          ))
+        ) : (
+          <div className="rounded-3xl border border-border bg-card p-12 text-center shadow-card">
+            <Search size={36} className="mx-auto text-primary opacity-80" />
+            <h2 className="mt-4 font-display text-3xl">
+              No encontramos &ldquo;{query}&rdquo;
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Prueba con &ldquo;pollo&rdquo;, &ldquo;queso&rdquo;, &ldquo;perrito&rdquo;,
+              &ldquo;hamburguesa&rdquo; o &ldquo;pizza&rdquo;.
+            </p>
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-primary-foreground hover:bg-primary-glow transition-colors"
+            >
+              Ver toda la carta
+            </button>
+          </div>
+        )}
         <FinalCta />
       </main>
+      <ProductDialog
+        product={selected}
+        onOpenChange={(open) => !open && setSelected(null)}
+      />
     </>
   );
 }
@@ -424,10 +154,10 @@ function Hero() {
       <div className="absolute -top-40 -right-40 h-[28rem] w-[28rem] rounded-full bg-primary blur-3xl opacity-40" />
       <div className="absolute -bottom-40 -left-40 h-[28rem] w-[28rem] rounded-full bg-primary-deep blur-3xl opacity-30" />
 
-      <div className="relative mx-auto max-w-6xl px-4 py-16 md:py-28 grid md:grid-cols-[1fr_auto] gap-10 items-center">
+      <div className="relative mx-auto max-w-6xl px-4 py-14 md:py-24 grid md:grid-cols-[1fr_auto] gap-10 items-center">
         <div className="text-center md:text-left">
           <span className="inline-flex items-center gap-2 rounded-full bg-primary/15 backdrop-blur border border-primary/40 px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary">
-            <Flame size={14} /> Nuestra carta
+            <Flame size={14} /> {BUSINESS.slogan}
           </span>
           <h1 className="mt-5 font-display text-7xl md:text-9xl leading-[0.85] text-primary drop-shadow-[0_4px_30px_rgba(255,40,40,0.45)]">
             LA
@@ -435,31 +165,34 @@ function Hero() {
             CARTA
           </h1>
           <p className="mt-5 text-lg md:text-xl font-semibold max-w-md mx-auto md:mx-0">
-            Tacos franceses, pizzas y mucho más.
+            Tacos franceses, hamburguesas, perritos, pizzas y mucho más.
           </p>
           <p className="mt-2 text-sm md:text-base text-muted-foreground max-w-md mx-auto md:mx-0">
-            Todo preparado al momento. Recién hecho, con muchísimo queso fundido.
+            Todo preparado al momento. Haz clic en cualquier plato para ver los detalles o pedir directamente.
           </p>
           <div className="mt-7 flex flex-wrap gap-2 justify-center md:justify-start">
-            {sections.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-xs font-bold uppercase tracking-wider text-foreground/80 hover:border-primary hover:text-primary transition-colors"
-              >
-                <s.Icon size={12} /> {s.title}
-              </a>
-            ))}
+            {menuSections.map((s) => {
+              const Icon = SECTION_ICONS[s.id];
+              return (
+                <a
+                  key={s.id}
+                  href={`#${s.id}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-xs font-bold uppercase tracking-wider text-foreground/80 hover:border-primary hover:text-primary transition-colors"
+                >
+                  <Icon size={12} /> {s.title}
+                </a>
+              );
+            })}
           </div>
         </div>
         <div className="relative flex justify-center">
           <div className="absolute inset-0 rounded-full bg-primary blur-3xl opacity-50" />
           <img
             src={logo}
-            alt="Logo Tacomania"
+            alt="Logo Tacomanía"
             width={360}
             height={360}
-            className="relative w-48 sm:w-60 md:w-72 drop-shadow-[0_20px_60px_rgba(255,40,40,0.5)]"
+            className="relative w-44 sm:w-56 md:w-68 drop-shadow-[0_20px_60px_rgba(255,40,40,0.5)]"
           />
         </div>
       </div>
@@ -467,8 +200,43 @@ function Hero() {
   );
 }
 
-function TabsNav() {
-  const [active, setActive] = useState<string>(sections[0]?.id ?? "");
+function PromoStrip() {
+  return (
+    <section className="border-b border-primary/20 bg-gradient-to-r from-primary/15 via-card to-primary/15">
+      <div className="mx-auto max-w-7xl px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+        <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-primary-foreground shadow-glow">
+            <Sparkles size={13} /> Menú {BUSINESS.menuUpgradePrice}
+          </span>
+          <p className="text-sm font-semibold">
+            Cualquier plato en <strong className="text-primary">MENÚ +3 €</strong>{" "}
+            <span className="text-muted-foreground font-normal">
+              (incluye patatas y bebida)
+            </span>
+          </p>
+        </div>
+
+        <a
+          href={BUSINESS.phoneHref}
+          className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-background/80 px-4 py-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider hover:border-primary hover:text-primary transition-colors"
+        >
+          <Bike size={15} className="text-primary" />
+          <span>{BUSINESS.deliveryText}</span>
+          <span className="text-primary">· {BUSINESS.phoneDisplay}</span>
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function TabsNav({
+  query,
+  onQueryChange,
+}: {
+  query: string;
+  onQueryChange: (val: string) => void;
+}) {
+  const [active, setActive] = useState<string>(menuSections[0]?.id ?? "");
   const railRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -480,52 +248,89 @@ function TabsNav() {
       },
       { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
     );
-    sections.forEach((s) => {
+    menuSections.forEach((s) => {
       const el = document.getElementById(s.id);
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [query]);
 
   useEffect(() => {
-    const el =
-      railRef.current?.querySelector<HTMLElement>(`[data-tab="${active}"]`);
+    const el = railRef.current?.querySelector<HTMLElement>(
+      `[data-tab="${active}"]`
+    );
     el?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
   }, [active]);
 
   return (
-    <nav className="sticky top-0 z-40 border-b border-primary/20 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto max-w-7xl px-2 overflow-x-auto scrollbar-none">
-        <ul ref={railRef} className="flex gap-1 py-2.5 whitespace-nowrap">
-          {sections.map((s) => {
-            const isActive = active === s.id;
-            return (
-              <li key={s.id}>
-                <a
-                  data-tab={s.id}
-                  href={`#${s.id}`}
-                  className={
-                    "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold uppercase tracking-wide transition-all " +
-                    (isActive
-                      ? "bg-primary text-primary-foreground shadow-glow"
-                      : "text-muted-foreground hover:text-primary hover:bg-primary/5")
-                  }
-                >
-                  <s.Icon size={14} />
-                  {s.title}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+    <nav className="sticky top-16 z-30 border-b border-primary/20 bg-background/90 backdrop-blur-xl">
+      <div className="mx-auto max-w-7xl px-3 py-2.5 flex flex-col lg:flex-row lg:items-center gap-2.5 justify-between">
+        <div className="overflow-x-auto scrollbar-none">
+          <ul ref={railRef} className="flex gap-1 whitespace-nowrap">
+            {menuSections.map((s) => {
+              const Icon = SECTION_ICONS[s.id];
+              const isActive = active === s.id;
+              return (
+                <li key={s.id}>
+                  <a
+                    data-tab={s.id}
+                    href={`#${s.id}`}
+                    className={
+                      "inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs sm:text-sm font-bold uppercase tracking-wide transition-all " +
+                      (isActive
+                        ? "bg-primary text-primary-foreground shadow-glow"
+                        : "text-muted-foreground hover:text-primary hover:bg-primary/5")
+                    }
+                  >
+                    <Icon size={14} />
+                    {s.title}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div className="relative w-full lg:w-64 shrink-0">
+          <Search
+            size={15}
+            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => onQueryChange(e.target.value)}
+            placeholder="Buscar plato o ingrediente..."
+            aria-label="Buscar en la carta"
+            className="w-full rounded-full border border-border bg-card pl-9 pr-8 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all"
+          />
+          {query && (
+            <button
+              type="button"
+              aria-label="Limpiar búsqueda"
+              onClick={() => onQueryChange("")}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:text-foreground"
+            >
+              <X size={14} />
+            </button>
+          )}
+        </div>
       </div>
     </nav>
   );
 }
 
-function MenuSection({ section }: { section: Section }) {
+function MenuSection({
+  section,
+  onSelectItem,
+}: {
+  section: MenuSectionData;
+  onSelectItem: (item: MenuItem) => void;
+}) {
+  const Icon = SECTION_ICONS[section.id];
+
   return (
-    <section id={section.id} className="scroll-mt-24">
+    <section id={section.id} className="scroll-mt-36">
       <header className="mb-10">
         <div className="flex items-center gap-3">
           <span className="font-display text-3xl text-primary leading-none">
@@ -540,7 +345,7 @@ function MenuSection({ section }: { section: Section }) {
           <h2 className="font-display text-5xl md:text-7xl leading-none">
             {section.title}
           </h2>
-          <section.Icon className="text-primary mb-2" size={28} />
+          <Icon className="text-primary mb-2" size={28} />
         </div>
         {section.intro && (
           <p className="mt-4 max-w-2xl text-muted-foreground">
@@ -552,7 +357,7 @@ function MenuSection({ section }: { section: Section }) {
 
       <div className="space-y-12">
         {section.groups.map((g, i) => (
-          <GroupBlock key={i} group={g} />
+          <GroupBlock key={i} group={g} onSelectItem={onSelectItem} />
         ))}
 
         {section.extras?.map((ex) => (
@@ -569,7 +374,13 @@ function MenuSection({ section }: { section: Section }) {
   );
 }
 
-function GroupBlock({ group }: { group: Group }) {
+function GroupBlock({
+  group,
+  onSelectItem,
+}: {
+  group: MenuGroup;
+  onSelectItem: (item: MenuItem) => void;
+}) {
   return (
     <div>
       {group.title && (
@@ -579,17 +390,31 @@ function GroupBlock({ group }: { group: Group }) {
       )}
       <div className="grid gap-5 sm:gap-6 grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {group.items.map((item) => (
-          <ProductCard key={item.name} item={item} />
+          <ProductCard
+            key={item.name}
+            item={item}
+            onClick={() => onSelectItem(item)}
+          />
         ))}
       </div>
     </div>
   );
 }
 
-function ProductCard({ item }: { item: Item }) {
+function ProductCard({
+  item,
+  onClick,
+}: {
+  item: MenuItem;
+  onClick: () => void;
+}) {
   return (
-    <article className="group relative flex flex-col rounded-2xl overflow-hidden bg-card border border-border shadow-card hover:-translate-y-1 hover:border-primary hover:shadow-glow transition-all duration-300">
-      <div className="relative aspect-square overflow-hidden bg-black">
+    <button
+      type="button"
+      onClick={onClick}
+      className="group relative flex flex-col text-left rounded-2xl overflow-hidden bg-card border border-border shadow-card hover:-translate-y-1 hover:border-primary hover:shadow-glow transition-all duration-300 cursor-pointer"
+    >
+      <div className="relative aspect-square w-full overflow-hidden bg-black">
         <img
           src={item.image}
           alt={item.name}
@@ -603,13 +428,11 @@ function ProductCard({ item }: { item: Item }) {
             <Flame size={11} /> {item.tag}
           </span>
         )}
-        {item.price && (
-          <span className="absolute bottom-2.5 right-2.5 rounded-full bg-black/80 backdrop-blur-sm border border-primary/40 text-primary px-3 py-1 text-sm font-bold tabular-nums shadow-lg">
-            {item.price}
-          </span>
-        )}
+        <span className="absolute bottom-2.5 right-2.5 rounded-full bg-black/80 backdrop-blur-sm border border-primary/40 text-primary px-3 py-1 text-sm font-bold tabular-nums shadow-lg">
+          {item.price}
+        </span>
       </div>
-      <div className="flex-1 flex flex-col p-4">
+      <div className="flex-1 flex flex-col p-4 w-full">
         <h4 className="font-display text-lg sm:text-xl leading-tight">
           {item.name}
         </h4>
@@ -618,12 +441,17 @@ function ProductCard({ item }: { item: Item }) {
             {item.desc}
           </p>
         )}
+        {item.canBeMenu && (
+          <span className="mt-auto pt-3 text-[11px] font-semibold uppercase tracking-wider text-primary/90">
+            +3 € en Menú
+          </span>
+        )}
       </div>
-    </article>
+    </button>
   );
 }
 
-function ExtrasCard({ extra }: { extra: Extra }) {
+function ExtrasCard({ extra }: { extra: MenuExtra }) {
   return (
     <aside className="relative overflow-hidden rounded-3xl border border-primary/40 bg-gradient-to-br from-primary/10 via-card to-card p-6 md:p-8 shadow-card">
       <div className="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-primary blur-3xl opacity-20" />
@@ -631,11 +459,11 @@ function ExtrasCard({ extra }: { extra: Extra }) {
         <div className="flex items-center gap-2 text-primary">
           <Sparkles size={18} />
           <span className="text-xs font-bold uppercase tracking-[0.3em]">
-            A tu manera
+            {extra.badge ?? "A tu manera"}
           </span>
         </div>
         <h4 className="mt-2 font-display text-3xl">{extra.title}</h4>
-        <ul className="mt-4 space-y-2 text-sm md:text-base text-foreground/85">
+        <ul className="mt-4 grid sm:grid-cols-2 gap-2.5 text-sm md:text-base text-foreground/85">
           {extra.lines.map((l) => (
             <li key={l} className="flex gap-3">
               <span className="mt-2 inline-block h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
@@ -651,27 +479,32 @@ function ExtrasCard({ extra }: { extra: Extra }) {
 function FinalCta() {
   return (
     <section className="relative overflow-hidden rounded-3xl bg-grain text-primary-foreground p-8 md:p-14 text-center">
-      <h2 className="font-display text-4xl md:text-5xl">¿Listo para pedir?</h2>
+      <span className="inline-flex items-center gap-2 rounded-full bg-black/30 px-4 py-1 text-xs font-bold uppercase tracking-widest">
+        <Bike size={14} /> {BUSINESS.deliveryText}
+      </span>
+      <h2 className="mt-4 font-display text-4xl md:text-5xl">
+        ¿Listo para pedir?
+      </h2>
       <p className="mt-3 max-w-xl mx-auto opacity-90">
-        Pásate por la tienda. Te esperamos con la plancha encendida y el queso
-        fundiéndose.
+        Llámanos para pedir a domicilio o pásate por {BUSINESS.addressLine1} en Torremolinos. Te esperamos con la plancha encendida.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <a
+          href={BUSINESS.phoneHref}
+          className="group inline-flex items-center gap-2 rounded-full bg-black text-white px-7 py-3.5 font-bold uppercase text-sm tracking-wide hover:scale-105 transition-transform"
+        >
+          <Phone size={18} />
+          Llamar · {BUSINESS.phoneDisplay}
+        </a>
         <Link
           to="/contacto"
-          className="group inline-flex items-center gap-2 rounded-full bg-black text-white px-7 py-3.5 font-bold uppercase text-sm tracking-wide hover:scale-105 transition-transform"
+          className="group inline-flex items-center gap-2 rounded-full bg-white text-black px-7 py-3.5 font-bold uppercase text-sm tracking-wide hover:scale-105 transition-transform"
         >
           Cómo llegar
           <ArrowRight
             size={18}
             className="group-hover:translate-x-1 transition-transform"
           />
-        </Link>
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 rounded-full bg-white text-black px-7 py-3.5 font-bold uppercase text-sm tracking-wide hover:scale-105 transition-transform"
-        >
-          Volver al inicio
         </Link>
       </div>
       <p className="mt-8 text-xs opacity-70">

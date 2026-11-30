@@ -1,34 +1,38 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { MapPin, Clock, Navigation, Sparkles } from "lucide-react";
+import {
+  MapPin,
+  Clock,
+  Navigation,
+  Sparkles,
+  Phone,
+  MessageCircle,
+  Bike,
+} from "lucide-react";
+import { BUSINESS, getWhatsAppOrderUrl } from "@/data/menu";
 
 export const Route = createFileRoute("/contacto")({
   head: () => ({
     meta: [
-      { title: "Contacto — Tacomania" },
+      { title: "Contacto — Tacomanía" },
       {
         name: "description",
         content:
-          "Visítanos en Avenida Isabel Manoja 21. Abierto todos los días de 19:00 a 02:00.",
+          "Visítanos en Avda. Isabel Manoja nº21, Torremolinos o pide a domicilio llamando al 643 55 38 06.",
       },
-      { property: "og:title", content: "Contacto — Tacomania" },
+      { property: "og:title", content: "Contacto — Tacomanía" },
       {
         property: "og:description",
-        content: "Dirección, horario y cómo llegar a Tacomania.",
+        content:
+          "Dirección, teléfono de pedidos a domicilio, horario y cómo llegar a Tacomanía.",
       },
     ],
   }),
   component: Contacto,
 });
 
-const ADDRESS_LINE_1 = "Avenida Isabel Manoja 21";
-const ADDRESS_LINE_2 = "Torremolinos, Málaga";
-const SCHEDULE_TEXT = "Todos los días · 19:00 – 02:00";
-
 const MAP_EMBED =
   "https://www.google.com/maps?q=36.6239498,-4.5021854&output=embed&z=17";
-
-// ENLACES ACTUALIZADOS A TU MAPS CORRECTO
 const MAP_LINK = "https://maps.app.goo.gl/Xu6qCCXgWNuVap3z8";
 const DIRECTIONS_LINK = "https://maps.app.goo.gl/Xu6qCCXgWNuVap3z8";
 
@@ -39,7 +43,6 @@ function useOpenNow() {
     const compute = () => {
       const now = new Date();
       const h = now.getHours();
-      // Abierto si: hora >= 19  ó  hora < 2
       setOpen(h >= 19 || h < 2);
     };
     compute();
@@ -62,7 +65,7 @@ function Contacto() {
         <div className="relative mx-auto max-w-6xl px-4 py-20 md:py-28">
           <div className="flex flex-col items-center text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 backdrop-blur px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.3em]">
-              <Sparkles size={14} /> Visítanos
+              <Sparkles size={14} /> Visítanos o pide a domicilio
             </span>
 
             <h1 className="mt-6 font-display text-6xl md:text-8xl leading-[0.95]">
@@ -72,8 +75,7 @@ function Contacto() {
             </h1>
 
             <p className="mt-6 max-w-xl text-lg opacity-90">
-              Sin reservas, sin formularios. Solo tacos, gente y buena música.
-              Ven a buscarnos.
+              Pásate por el local o llámanos para pedir a domicilio. {BUSINESS.tagline}.
             </p>
 
             <div
@@ -93,7 +95,9 @@ function Contacto() {
                 )}
                 <span
                   className={`relative inline-flex h-2.5 w-2.5 rounded-full ${
-                    openNow ? "bg-primary-foreground" : "bg-primary-foreground/60"
+                    openNow
+                      ? "bg-primary-foreground"
+                      : "bg-primary-foreground/60"
                   }`}
                 />
               </span>
@@ -108,7 +112,40 @@ function Contacto() {
         <div className="grid lg:grid-cols-5 gap-8 lg:gap-10">
           {/* INFO */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Tarjeta dirección — destacada */}
+            {/* Tarjeta Pedidos a Domicilio y Teléfono */}
+            <div className="relative overflow-hidden rounded-3xl border border-primary/40 bg-gradient-to-br from-primary/15 via-card to-card p-7 shadow-card">
+              <div className="flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-primary font-bold">
+                <Bike size={15} />
+                {BUSINESS.deliveryText}
+              </div>
+              <a
+                href={BUSINESS.phoneHref}
+                className="mt-4 block font-display text-4xl md:text-5xl leading-none hover:text-primary transition-colors"
+              >
+                {BUSINESS.phoneDisplay}
+              </a>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Llámanos o escríbenos por WhatsApp para pedir a domicilio o para recoger sin esperas.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <a
+                  href={BUSINESS.phoneHref}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-glow hover:bg-primary-glow transition-colors"
+                >
+                  <Phone size={15} /> Llamar
+                </a>
+                <a
+                  href={getWhatsAppOrderUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-primary/40 bg-background/60 px-4 py-2.5 text-xs font-bold uppercase tracking-wider hover:border-primary hover:text-primary transition-colors"
+                >
+                  <MessageCircle size={15} /> WhatsApp
+                </a>
+              </div>
+            </div>
+
+            {/* Tarjeta dirección */}
             <a
               href={MAP_LINK}
               target="_blank"
@@ -122,10 +159,10 @@ function Contacto() {
                   Dónde estamos
                 </div>
                 <div className="mt-4 font-display text-3xl md:text-4xl leading-tight">
-                  {ADDRESS_LINE_1}
+                  {BUSINESS.addressLine1}
                 </div>
                 <div className="mt-1 text-muted-foreground">
-                  {ADDRESS_LINE_2}
+                  {BUSINESS.addressLine2}
                 </div>
 
                 <div className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-primary group-hover:gap-3 transition-all">
@@ -145,7 +182,7 @@ function Contacto() {
                 Horario
               </div>
               <div className="mt-4 font-display text-2xl md:text-3xl leading-tight">
-                {SCHEDULE_TEXT}
+                {BUSINESS.schedule}
               </div>
 
               <ul className="mt-5 grid grid-cols-7 gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-center">
@@ -179,7 +216,7 @@ function Contacto() {
           <div className="lg:col-span-3">
             <div className="relative h-[420px] lg:h-full min-h-[420px] overflow-hidden rounded-3xl border border-border bg-card shadow-card">
               <iframe
-                title="Mapa Tacomania — Avenida Isabel Manoja 21"
+                title="Mapa Tacomanía — Avenida Isabel Manoja 21"
                 src={MAP_EMBED}
                 className="absolute inset-0 h-full w-full"
                 style={{ border: 0 }}
@@ -189,7 +226,7 @@ function Contacto() {
               />
               {/* Etiqueta flotante */}
               <div className="pointer-events-none absolute left-4 top-4 rounded-full bg-background/90 backdrop-blur px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] shadow-card border border-border">
-                Tacomania · Torremolinos
+                Tacomanía · Torremolinos
               </div>
             </div>
           </div>

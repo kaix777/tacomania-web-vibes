@@ -10,6 +10,7 @@ import {
 import appCss from "../styles.css?url";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { FloatingOrderButton } from "@/components/FloatingOrderButton";
 
 function NotFoundComponent() {
   return (
@@ -42,14 +43,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Tacomania — Los mejores tacos de Torremolinos" },
-      { name: "description", content: "Los mejores tacos franceses de Torremolinos. Comida rápida, potente y con mucho queso fundido." },
-      { property: "og:title", content: "Tacomania — Los mejores tacos de Torremolinos" },
-      { property: "og:description", content: "Los mejores tacos franceses de Torremolinos. Comida rápida, potente y con mucho queso fundido." },
+      { title: "Tacomanía — Sabor en cada bocado | Torremolinos" },
+      { name: "description", content: "Tacos franceses, hamburguesas, perritos, pizzas y patatas en Torremolinos. Hacemos pedidos a domicilio: 643 55 38 06." },
+      { property: "og:title", content: "Tacomanía — Sabor en cada bocado" },
+      { property: "og:description", content: "Tacos franceses, hamburguesas, perritos, pizzas y pedidos a domicilio en Torremolinos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Tacomania — Los mejores tacos de Torremolinos" },
-      { name: "twitter:description", content: "Los mejores tacos franceses de Torremolinos. Comida rápida, potente y con mucho queso fundido." },
+      { name: "twitter:title", content: "Tacomanía — Sabor en cada bocado" },
+      { name: "twitter:description", content: "Tacos franceses, hamburguesas, perritos, pizzas y pedidos a domicilio en Torremolinos." },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/645fd307-922d-4a69-a519-0f7c2ca3b4ed" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/645fd307-922d-4a69-a519-0f7c2ca3b4ed" },
     ],
@@ -90,6 +91,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <Footer />
+        <FloatingOrderButton />
       </div>
     </QueryClientProvider>
   );

@@ -1,11 +1,14 @@
 import { useEffect, useId } from "react";
-import { X } from "lucide-react";
+import { X, Phone, MessageCircle, Sparkles, Flame } from "lucide-react";
+import { BUSINESS, getWhatsAppOrderUrl } from "@/data/menu";
 
 export type Product = {
   name: string;
   description: string;
   price: string;
   image: string;
+  tag?: string;
+  canBeMenu?: boolean;
 };
 
 export function ProductDialog({
@@ -53,7 +56,7 @@ export function ProductDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="relative w-[min(calc(100vw-1.5rem),42rem)] max-h-[88dvh] overflow-y-auto rounded-2xl border border-primary/30 bg-card shadow-2xl"
+        className="relative w-[min(calc(100vw-1.5rem),46rem)] max-h-[88dvh] overflow-y-auto rounded-2xl border border-primary/30 bg-card shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         <button
@@ -66,25 +69,57 @@ export function ProductDialog({
         </button>
 
         <div className="grid sm:grid-cols-2">
-          <div className="aspect-[4/3] bg-muted sm:aspect-auto">
+          <div className="relative aspect-[4/3] bg-black sm:aspect-auto">
             <img
               src={product.image}
               alt={product.name}
               className="h-full w-full object-cover"
             />
+            {product.tag && (
+              <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-glow">
+                <Flame size={12} /> {product.tag}
+              </span>
+            )}
           </div>
           <div className="flex flex-col justify-center p-6 sm:p-8">
             <h2 id={titleId} className="font-display text-3xl leading-none sm:text-4xl">
               {product.name}
             </h2>
-            <div className="mt-3">
+            <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="inline-block rounded-full bg-primary px-4 py-1.5 text-lg font-bold text-primary-foreground shadow-glow">
                 {product.price}
               </span>
+              {product.canBeMenu && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary">
+                  <Sparkles size={12} /> Menú +3,00 €
+                </span>
+              )}
             </div>
-            <p id={descriptionId} className="mt-4 text-base leading-relaxed text-muted-foreground">
+            <p id={descriptionId} className="mt-4 text-sm sm:text-base leading-relaxed text-muted-foreground">
               {product.description}
             </p>
+            {product.canBeMenu && (
+              <p className="mt-2 text-xs text-muted-foreground/80">
+                Hazlo menú por solo <strong className="text-foreground">+3,00 €</strong> (incluye patatas y bebida).
+              </p>
+            )}
+
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              <a
+                href={BUSINESS.phoneHref}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-glow hover:bg-primary-glow transition-colors"
+              >
+                <Phone size={15} /> Llamar
+              </a>
+              <a
+                href={getWhatsAppOrderUrl(product.name)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-foreground hover:border-primary hover:text-primary transition-colors"
+              >
+                <MessageCircle size={15} /> WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </section>

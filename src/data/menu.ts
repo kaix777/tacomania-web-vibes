@@ -2,79 +2,545 @@
 import tacoPollo from "@/assets/taco-pollo.jpg";
 import tacoTernera from "@/assets/taco-ternera.jpg";
 import tacoMixto from "@/assets/taco-mixto.jpg";
-import tacoShawarma from "@/assets/taco-shawarma.jpg";
-import tacoFrankfurt from "@/assets/taco-frankfurt.jpg";
-import tacoCordon from "@/assets/taco-cordon.jpg";
 import tacoTenders from "@/assets/taco-tenders.jpg";
+import tacoCordon from "@/assets/taco-cordon.jpg";
 import tacoNuggets from "@/assets/taco-nuggets.jpg";
-import shawarmaWrap from "@/assets/shawarma-wrap.jpg";
+import tacoFrankfurt from "@/assets/taco-frankfurt.jpg";
+import tacoShawarma from "@/assets/taco-shawarma.jpg";
+import tacoAlGusto from "@/assets/taco-al-gusto.jpg";
+
+// Hamburguesas
+import burgerSimple from "@/assets/burger-simple.jpg";
+import burgerCheese from "@/assets/burger-cheese.jpg";
+import burgerCompleta from "@/assets/burger-completa.jpg";
+
+// Perritos
+import hotdogSimple from "@/assets/hotdog-simple.jpg";
+import hotdogCompleto from "@/assets/hotdog-completo.jpg";
+import hotdogLocura from "@/assets/hotdog-locura.jpg";
 
 // Pizzas
 import pizzaMargarita from "@/assets/pizza.jpg";
-import pizzaPepperoni from "@/assets/pizza-pepperoni.jpg";
-import pizzaQuesos from "@/assets/pizza-quesos.jpg";
-import pizzaBbq from "@/assets/pizza-bbq.jpg";
-import pizzaTuna from "@/assets/pizza-tuna.jpg";
 import pizzaProsciutto from "@/assets/pizza-prosciutto.jpg";
+import pizzaPepperoni from "@/assets/pizza-pepperoni.jpg";
+import pizzaTuna from "@/assets/pizza-tuna.jpg";
+import pizzaBbq from "@/assets/pizza-bbq.jpg";
 import pizzaCarbonara from "@/assets/pizza-carbonara.jpg";
+import pizzaTacomania from "@/assets/pizza-tacomania.jpg";
 
-// Patatas / Arroz
+// Complementos
+import tenders from "@/assets/tenders.jpg";
+import wings from "@/assets/wings.jpg";
+import nuggets from "@/assets/nuggets.jpg";
+import cheeseSticks from "@/assets/cheese-sticks.jpg";
+import supercombo from "@/assets/supercombo.jpg";
+
+// Patatas
 import fries from "@/assets/fries.jpg";
-import kapsalon from "@/assets/kapsalon.jpg";
 import kebabPlate from "@/assets/kebab-plate.jpg";
+import kapsalon from "@/assets/kapsalon.jpg";
 import salchipapas from "@/assets/salchipapas.jpg";
 import friesS from "@/assets/fries-s.jpg";
 import friesM from "@/assets/fries-m.jpg";
 import friesL from "@/assets/fries-l.jpg";
-import riceS from "@/assets/rice-s.jpg";
-import riceM from "@/assets/rice-m.jpg";
-import riceL from "@/assets/rice-l.jpg";
 
-// Extras / Postres / Bebidas
-import supercombo from "@/assets/supercombo.jpg";
-import sauces from "@/assets/sauces.jpg";
-import milkshake from "@/assets/milkshake.jpg";
-import cake from "@/assets/cake.jpg";
-import water from "@/assets/water.jpg";
+// Bebidas
 import soda from "@/assets/soda.jpg";
-import beer from "@/assets/beer.jpg";
+import water from "@/assets/water.jpg";
+
+export const BUSINESS = {
+  name: "Tacomanía",
+  slogan: "Sabor en cada bocado",
+  tagline: "Por la noche y por el día",
+  phoneDisplay: "643 55 38 06",
+  phoneHref: "tel:+34643553806",
+  whatsappBase: "https://wa.me/34643553806",
+  addressLine1: "Avda. Isabel Manoja nº21",
+  addressLine2: "Torremolinos, Málaga",
+  schedule: "Todos los días · 19:00 – 02:00",
+  deliveryText: "Hacemos pedidos a domicilio",
+  menuUpgradePrice: "+3,00 €",
+  menuUpgradeDesc: "Cualquier plato en Menú: incluye patatas y bebida",
+} as const;
+
+export function getWhatsAppOrderUrl(productName?: string) {
+  const text = productName
+    ? `Hola Tacomanía, me gustaría pedir: ${productName}`
+    : "Hola Tacomanía, me gustaría hacer un pedido";
+  return `${BUSINESS.whatsappBase}?text=${encodeURIComponent(text)}`;
+}
+
+export type MenuItem = {
+  name: string;
+  desc?: string;
+  price: string;
+  image: string;
+  tag?: string;
+  canBeMenu?: boolean;
+};
+
+export type MenuGroup = {
+  title?: string;
+  items: MenuItem[];
+};
+
+export type MenuExtra = {
+  title: string;
+  badge?: string;
+  lines: string[];
+};
+
+export type MenuCategoryId =
+  | "tacos"
+  | "hamburguesas"
+  | "perritos"
+  | "pizzas"
+  | "complementos"
+  | "patatas"
+  | "bebidas";
+
+export type MenuSectionData = {
+  id: MenuCategoryId;
+  number: string;
+  title: string;
+  kicker: string;
+  intro?: string;
+  groups: MenuGroup[];
+  extras?: MenuExtra[];
+};
+
+export const menuSections: MenuSectionData[] = [
+  {
+    id: "tacos",
+    number: "01",
+    title: "Tacos",
+    kicker: "Estilo French Taco",
+    intro:
+      "Tortilla prensada en plancha, queso fundido, patatas dentro y nuestras salsas de la casa.",
+    groups: [
+      {
+        items: [
+          {
+            name: "Taco Pollo",
+            price: "6,50 €",
+            desc: "Pollo marinado, patatas, queso fundido, salsa andalouse y salsa Tacomanía.",
+            image: tacoPollo,
+            canBeMenu: true,
+          },
+          {
+            name: "Taco Ternera",
+            price: "7,50 €",
+            tag: "Top",
+            desc: "Ternera, patatas, queso fundido, salsa andalouse y salsa Tacomanía.",
+            image: tacoTernera,
+            canBeMenu: true,
+          },
+          {
+            name: "Taco Mixto",
+            price: "7,00 €",
+            desc: "Pollo marinado, ternera, patatas, queso fundido, salsa andalouse y salsa Tacomanía.",
+            image: tacoMixto,
+            canBeMenu: true,
+          },
+          {
+            name: "Taco Tenders",
+            price: "7,00 €",
+            desc: "Pollo crispy, patatas, queso fundido, salsa andalouse y salsa Tacomanía.",
+            image: tacoTenders,
+            canBeMenu: true,
+          },
+          {
+            name: "Taco Cordon Blue",
+            price: "6,50 €",
+            desc: "Cordon bleu, jamón, patatas, queso fundido, salsa andalouse y salsa Tacomanía.",
+            image: tacoCordon,
+            canBeMenu: true,
+          },
+          {
+            name: "Taco Nuggets",
+            price: "6,00 €",
+            desc: "Nuggets crujientes, patatas, queso fundido, salsa andalouse y salsa Tacomanía.",
+            image: tacoNuggets,
+            canBeMenu: true,
+          },
+          {
+            name: "Taco Frankfurt",
+            price: "6,00 €",
+            desc: "Salchicha frankfurt, patatas, queso fundido, cebolla crispy y salsas de la casa.",
+            image: tacoFrankfurt,
+            canBeMenu: true,
+          },
+          {
+            name: "Taco Shawarma",
+            price: "6,50 €",
+            tag: "Top",
+            desc: "Carne shawarma especiada, patatas, queso fundido, salsa de yogur y salsa Tacomanía.",
+            image: tacoShawarma,
+            canBeMenu: true,
+          },
+          {
+            name: "Taco al Gusto",
+            price: "8,00 €",
+            tag: "Nuevo",
+            desc: "Personalízalo a tu manera con tus carnes, toppings y salsas favoritas.",
+            image: tacoAlGusto,
+            canBeMenu: true,
+          },
+        ],
+      },
+    ],
+    extras: [
+      {
+        title: "Suplementos",
+        badge: "Personaliza tu taco",
+        lines: [
+          "Tamaño L: +2,00 €",
+          "Tamaño XL: +4,00 €",
+          "Gratinado: +1,00 €",
+          "Hazlo Menú (+3,00 €): añade patatas y bebida a cualquier plato.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "hamburguesas",
+    number: "02",
+    title: "Hamburguesas",
+    kicker: "Jugosas a la plancha",
+    intro:
+      "Carne recién hecha a la plancha en pan tierno tostado. Añade tus extras favoritos o pídela en menú.",
+    groups: [
+      {
+        items: [
+          {
+            name: "Hamburguesa Simple",
+            price: "5,00 €",
+            desc: "Medallón de carne a la plancha en pan tostado con vegetales frescos y salsa.",
+            image: burgerSimple,
+            canBeMenu: true,
+          },
+          {
+            name: "Hamburguesa Con Queso",
+            price: "5,50 €",
+            desc: "Medallón de carne jugoso con queso fundido en pan tostado.",
+            image: burgerCheese,
+            canBeMenu: true,
+          },
+          {
+            name: "Hamburguesa Completa",
+            price: "7,00 €",
+            tag: "Top",
+            desc: "Carne a la plancha, queso fundido, bacon crujiente, vegetales frescos y salsa especial.",
+            image: burgerCompleta,
+            canBeMenu: true,
+          },
+        ],
+      },
+    ],
+    extras: [
+      {
+        title: "Extras para hamburguesas",
+        badge: "Añade más sabor",
+        lines: [
+          "Medallón de carne extra: +2,00 €",
+          "Bacon crujiente: +0,50 €",
+          "Queso extra: +0,50 €",
+          "Hazlo Menú (+3,00 €): incluye patatas y bebida.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "perritos",
+    number: "03",
+    title: "Perritos",
+    kicker: "Street food caliente",
+    intro:
+      "Salchicha jugosa en pan suave recién calentado, desde el clásico hasta nuestra versión más loca.",
+    groups: [
+      {
+        items: [
+          {
+            name: "Perrito Simple",
+            price: "3,50 €",
+            desc: "Salchicha frankfurt en pan tierno con salsas clásicas.",
+            image: hotdogSimple,
+            canBeMenu: true,
+          },
+          {
+            name: "Perrito Completo",
+            price: "4,50 €",
+            desc: "Salchicha frankfurt, queso fundido, cebolla crispy y combinación de salsas.",
+            image: hotdogCompleto,
+            canBeMenu: true,
+          },
+          {
+            name: "Perrito Locura",
+            price: "5,50 €",
+            tag: "Top",
+            desc: "Cargado hasta arriba con queso fundido, bacon, patatas paja y salsas especiales.",
+            image: hotdogLocura,
+            canBeMenu: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "pizzas",
+    number: "04",
+    title: "Pizzas",
+    kicker: "Masa fina y crujiente",
+    intro: "Horneadas al momento con queso fundido y los mejores ingredientes.",
+    groups: [
+      {
+        items: [
+          {
+            name: "Margarita",
+            price: "7,00 €",
+            desc: "Salsa de tomate, mozzarella fundida y orégano.",
+            image: pizzaMargarita,
+            canBeMenu: true,
+          },
+          {
+            name: "Prosciutto",
+            price: "8,00 €",
+            desc: "Tomate, mozzarella y jamón york.",
+            image: pizzaProsciutto,
+            canBeMenu: true,
+          },
+          {
+            name: "Shawarma",
+            price: "8,00 €",
+            desc: "Tomate, mozzarella, carne shawarma especiada y toque de salsa.",
+            image: pizzaBbq,
+            canBeMenu: true,
+          },
+          {
+            name: "Pepperoni",
+            price: "8,00 €",
+            desc: "Tomate, mozzarella y abundante pepperoni crujiente.",
+            image: pizzaPepperoni,
+            canBeMenu: true,
+          },
+          {
+            name: "Atún",
+            price: "9,00 €",
+            desc: "Tomate, mozzarella, atún y cebolla.",
+            image: pizzaTuna,
+            canBeMenu: true,
+          },
+          {
+            name: "Frankfurt",
+            price: "8,00 €",
+            desc: "Tomate, mozzarella y rodajas de salchicha frankfurt.",
+            image: pizzaPepperoni,
+            canBeMenu: true,
+          },
+          {
+            name: "Barbacoa",
+            price: "10,00 €",
+            desc: "Carne picada, salchicha, jamón, mozzarella y salsa barbacoa.",
+            image: pizzaBbq,
+            canBeMenu: true,
+          },
+          {
+            name: "Carbonara",
+            price: "10,00 €",
+            desc: "Salsa carbonara cremosa, bacon y mozzarella fundida.",
+            image: pizzaCarbonara,
+            canBeMenu: true,
+          },
+          {
+            name: "Tacomanía",
+            price: "10,00 €",
+            tag: "Top",
+            desc: "Pollo marinado, ternera, mozzarella y salsa andalouse de la casa.",
+            image: pizzaTacomania,
+            canBeMenu: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "complementos",
+    number: "05",
+    title: "Complementos",
+    kicker: "Crujientes para picar",
+    intro: "Ideales para compartir o redondear tu pedido.",
+    groups: [
+      {
+        items: [
+          {
+            name: "Tenders",
+            price: "4,50 €",
+            desc: "Tiras de pechuga de pollo rebozadas súper crujientes.",
+            image: tenders,
+          },
+          {
+            name: "Alitas",
+            price: "4,50 €",
+            desc: "Alitas de pollo doradas y jugosas recién hechas.",
+            image: wings,
+          },
+          {
+            name: "Nuggets",
+            price: "3,50 €",
+            desc: "Nuggets de pollo crujientes por fuera y tiernos por dentro.",
+            image: nuggets,
+          },
+          {
+            name: "Palos de queso",
+            price: "3,50 €",
+            desc: "Crujientes fingers de mozzarella fundida al instante.",
+            image: cheeseSticks,
+          },
+          {
+            name: "Supercombo",
+            price: "10,00 €",
+            tag: "Top",
+            desc: "Nuggets, tenders, palos de queso, alitas, patatas, carne a elegir y dos salsas.",
+            image: supercombo,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "patatas",
+    number: "06",
+    title: "Patatas",
+    kicker: "Crujientes y cargadas",
+    groups: [
+      {
+        items: [
+          {
+            name: "Ración normal",
+            price: "2,50 €",
+            desc: "Patatas fritas doradas y crujientes, recién hechas.",
+            image: fries,
+          },
+          {
+            name: "Plato kebab",
+            price: "6,50 €",
+            desc: "Base de patatas fritas con carne kebab, verduras y salsas.",
+            image: kebabPlate,
+          },
+          {
+            name: "Kapsalon",
+            price: "6,50 €",
+            tag: "Top",
+            desc: "Patatas fritas, carne kebab, queso fundido gratinado y salsas.",
+            image: kapsalon,
+          },
+          {
+            name: "Salchipapa",
+            price: "5,00 €",
+            desc: "Patatas fritas con salchicha troceada, ketchup y mayonesa.",
+            image: salchipapas,
+          },
+        ],
+      },
+      {
+        title: "Crea tus patatas",
+        items: [
+          {
+            name: "Tamaño S",
+            price: "4,00 €",
+            desc: "1 salsa y 1 topping a elegir.",
+            image: friesS,
+          },
+          {
+            name: "Tamaño M",
+            price: "6,00 €",
+            desc: "2 salsas y 2 toppings a elegir.",
+            image: friesM,
+          },
+          {
+            name: "Tamaño L",
+            price: "8,00 €",
+            desc: "3 salsas y 3 toppings a elegir.",
+            image: friesL,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "bebidas",
+    number: "07",
+    title: "Bebidas",
+    kicker: "Bien frías",
+    groups: [
+      {
+        items: [
+          {
+            name: "Refrescos",
+            price: "2,00 €",
+            desc: "Coca-Cola, Fanta, Sprite y más sabores bien fríos.",
+            image: soda,
+          },
+          {
+            name: "Agua",
+            price: "1,50 €",
+            desc: "Botella de agua mineral fría.",
+            image: water,
+          },
+        ],
+      },
+    ],
+  },
+];
 
 /**
  * Platos destacados que se muestran en el INICIO.
- * Usan exactamente los mismos datos que la carta.
+ * Sincronizados con la nueva carta.
  */
 export const favorites = [
   {
     name: "Taco Ternera",
     description:
-      "Ternera, patatas, queso, salsa andalouse, salsa Tacomanía.",
+      "Ternera, patatas, queso fundido, salsa andalouse y salsa Tacomanía.",
     price: "7,50 €",
     image: tacoTernera,
+    tag: "Top",
+    canBeMenu: true,
   },
   {
-    name: "Taco Shawarma",
+    name: "Taco al Gusto",
     description:
-      "Carne shawarma, patatas, queso, salsa de yogur, salsa Tacomanía, salsa andalouse.",
-    price: "6,00 €",
-    image: tacoShawarma,
+      "Personalízalo a tu manera con tus carnes, toppings y salsas favoritas.",
+    price: "8,00 €",
+    image: tacoAlGusto,
+    tag: "Nuevo",
+    canBeMenu: true,
+  },
+  {
+    name: "Hamburguesa Completa",
+    description:
+      "Carne a la plancha, queso fundido, bacon crujiente, vegetales frescos y salsa especial.",
+    price: "7,00 €",
+    image: burgerCompleta,
+    tag: "Top",
+    canBeMenu: true,
+  },
+  {
+    name: "Perrito Locura",
+    description:
+      "Cargado hasta arriba con queso fundido, bacon, patatas paja y salsas especiales.",
+    price: "5,50 €",
+    image: hotdogLocura,
+    tag: "Nuevo",
+    canBeMenu: true,
   },
   {
     name: "Pizza Tacomanía",
-    description: "Pollo marinado, ternera, salsa andalouse.",
-    price: "9,00 €",
-    image: pizzaBbq,
-  },
-  {
-    name: "Kapsalon",
-    description: "Patatas, kebab, queso fundido y salsas.",
-    price: "6,50 €",
-    image: kapsalon,
-  },
-  {
-    name: "Taco Tenders",
-    description: "Pollo crispy, patatas, queso, salsa andalouse, salsa Tacomanía.",
-    price: "6,00 €",
-    image: tacoTenders,
+    description: "Pollo marinado, ternera, mozzarella y salsa andalouse de la casa.",
+    price: "10,00 €",
+    image: pizzaTacomania,
+    tag: "Top",
+    canBeMenu: true,
   },
   {
     name: "Supercombo",
@@ -82,220 +548,7 @@ export const favorites = [
       "Nuggets, tenders, palos de queso, alitas, patatas, carne a elegir y dos salsas.",
     price: "10,00 €",
     image: supercombo,
+    tag: "Para compartir",
+    canBeMenu: false,
   },
 ] as const;
-
-export type MenuItem = { name: string; desc: string; price: string; image: string };
-export type MenuSection = { title: string; items: MenuItem[] };
-
-/**
- * Secciones de menú genéricas (por si las usas en otro sitio).
- * También sincronizadas con la carta.
- */
-export const menu: MenuSection[] = [
-  {
-    title: "Tacos",
-    items: [
-      {
-        name: "Taco Pollo",
-        desc: "Pollo marinado, patatas, queso, salsa andalouse, salsa Tacomanía.",
-        price: "6,50 €",
-        image: tacoPollo,
-      },
-      {
-        name: "Taco Ternera",
-        desc: "Ternera, patatas, queso, salsa andalouse, salsa Tacomanía.",
-        price: "7,50 €",
-        image: tacoTernera,
-      },
-      {
-        name: "Taco Mixto",
-        desc: "Pollo marinado, ternera, patatas, queso, salsa andalouse, salsa Tacomanía.",
-        price: "7,00 €",
-        image: tacoMixto,
-      },
-      {
-        name: "Taco Shawarma",
-        desc: "Carne shawarma, patatas, queso, salsa de yogur, salsa Tacomanía, salsa andalouse.",
-        price: "6,00 €",
-        image: tacoShawarma,
-      },
-      {
-        name: "Taco Frankfurt",
-        desc: "Salchicha, ternera, patatas, queso, cebolla crispy, salsa rosa, salsa Tacomanía.",
-        price: "6,50 €",
-        image: tacoFrankfurt,
-      },
-      {
-        name: "Taco Cordon Bleu",
-        desc: "Cordon bleu, jamón, patatas, queso, salsa andalouse, salsa Tacomanía.",
-        price: "6,50 €",
-        image: tacoCordon,
-      },
-      {
-        name: "Taco Tenders",
-        desc: "Pollo crispy, patatas, queso, salsa andalouse, salsa Tacomanía.",
-        price: "6,00 €",
-        image: tacoTenders,
-      },
-      {
-        name: "Taco Nuggets",
-        desc: "Nuggets, patatas, queso, salsa andalouse, salsa Tacomanía.",
-        price: "6,00 €",
-        image: tacoNuggets,
-      },
-      {
-        name: "Shawarma Clásico",
-        desc: "El de toda la vida: pan caliente, carne especiada, verduras y salsa.",
-        price: "4,50 €",
-        image: shawarmaWrap,
-      },
-    ],
-  },
-  {
-    title: "Pizzas",
-    items: [
-      { name: "Margarita", desc: "Clásica de tomate y queso.", price: "6,00 €", image: pizzaMargarita },
-      { name: "Prosciutto", desc: "Jamón cocido y queso fundido.", price: "7,00 €", image: pizzaProsciutto },
-      { name: "Prosciutto e Fungi", desc: "Jamón y champiñones.", price: "7,50 €", image: pizzaProsciutto },
-      { name: "Pepperoni", desc: "Pepperoni y queso.", price: "7,00 €", image: pizzaPepperoni },
-      { name: "Shawarma", desc: "Carne shawarma y queso.", price: "7,00 €", image: pizzaBbq },
-      { name: "Shawarma y Pimientos", desc: "Carne shawarma y pimientos.", price: "7,50 €", image: pizzaBbq },
-      {
-        name: "Tacomanía",
-        desc: "Pollo marinado, ternera, salsa andalouse.",
-        price: "9,00 €",
-        image: pizzaBbq,
-      },
-      { name: "4 Quesos", desc: "Mezcla de quesos fundidos.", price: "7,50 €", image: pizzaQuesos },
-      { name: "Atún y Cebolla", desc: "Atún, cebolla y queso.", price: "7,00 €", image: pizzaTuna },
-      {
-        name: "Barbacoa",
-        desc: "Carne picada, salchicha, jamón, salsa barbacoa.",
-        price: "8,50 €",
-        image: pizzaBbq,
-      },
-      { name: "Campera", desc: "Huevo y carne picada.", price: "8,00 €", image: pizzaCarbonara },
-      { name: "Carbonara", desc: "Salsa cremosa estilo carbonara.", price: "8,00 €", image: pizzaCarbonara },
-      { name: "Frankfurt", desc: "Salchicha tipo frankfurt.", price: "7,00 €", image: pizzaPepperoni },
-    ],
-  },
-  {
-    title: "Patatas y platos",
-    items: [
-      {
-        name: "Ración simple",
-        desc: "Crujientes, recién hechas.",
-        price: "2,50 €",
-        image: fries,
-      },
-      {
-        name: "Kapsalon",
-        desc: "Patatas, kebab, queso fundido y salsas.",
-        price: "6,50 €",
-        image: kapsalon,
-      },
-      {
-        name: "Plato kebab",
-        desc: "Patatas, kebab y verduras.",
-        price: "6,50 €",
-        image: kebabPlate,
-      },
-      {
-        name: "Salchipapas",
-        desc: "Patatas, salchicha, ketchup y mayonesa.",
-        price: "6,00 €",
-        image: salchipapas,
-      },
-      {
-        name: "Crea tus patatas S",
-        desc: "1 salsa · 1 topping.",
-        price: "4,00 €",
-        image: friesS,
-      },
-      {
-        name: "Crea tus patatas M",
-        desc: "2 salsas · 2 toppings.",
-        price: "6,00 €",
-        image: friesM,
-      },
-      {
-        name: "Crea tus patatas L",
-        desc: "3 salsas · 3 toppings.",
-        price: "8,00 €",
-        image: friesL,
-      },
-    ],
-  },
-  {
-    title: "Arroz",
-    items: [
-      {
-        name: "Crea tu arroz S",
-        desc: "1 salsa y 1 topping a elegir.",
-        price: "5,00 €",
-        image: riceS,
-      },
-      {
-        name: "Crea tu arroz M",
-        desc: "2 salsas y 2 toppings a elegir.",
-        price: "7,00 €",
-        image: riceM,
-      },
-      {
-        name: "Crea tu arroz L",
-        desc: "3 salsas y 3 toppings a elegir.",
-        price: "9,00 €",
-        image: riceL,
-      },
-    ],
-  },
-  {
-    title: "Extras y complementos",
-    items: [
-      {
-        name: "Supercombo",
-        desc: "Nuggets, tenders, palos de queso, alitas, patatas, carne a elegir y dos salsas.",
-        price: "10,00 €",
-        image: supercombo,
-      },
-      {
-        name: "Completa tu comida a menú",
-        desc: "Incluye patatas y bebida.",
-        price: "3,00 €",
-        image: fries,
-      },
-      {
-        name: "Completa tu menú con entrante",
-        desc: "A elegir entre nuggets, tenders, palos de queso o alitas.",
-        price: "2,50 €",
-        image: sauces,
-      },
-    ],
-  },
-  {
-    title: "Postres",
-    items: [
-      {
-        name: "Batidos",
-        desc: "Consulta nuestros sabores del día.",
-        price: "4,00 €",
-        image: milkshake,
-      },
-      {
-        name: "Tartas del día",
-        desc: "Pregúntanos por las tartas disponibles.",
-        price: "3,00 €",
-        image: cake,
-      },
-    ],
-  },
-  {
-    title: "Bebidas",
-    items: [
-      { name: "Agua", desc: "Botella de agua.", price: "1,50 €", image: water },
-      { name: "Refresco", desc: "Refrescos variados.", price: "2,00 €", image: soda },
-      { name: "Cerveza", desc: "Cerveza fría.", price: "2,00 €", image: beer },
-    ],
-  },
-];
