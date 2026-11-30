@@ -215,7 +215,7 @@ export const menuSections: MenuSectionData[] = [
           {
             name: "Hamburguesa Simple",
             price: "5,00 €",
-            desc: "Medallón de carne a la plancha en pan tostado con vegetales frescos y salsa.",
+            desc: "Medallón de carne jugoso a la plancha en pan tostado con salsa.",
             image: burgerSimple,
             canBeMenu: true,
           },
@@ -278,7 +278,7 @@ export const menuSections: MenuSectionData[] = [
             name: "Perrito Locura",
             price: "5,50 €",
             tag: "Top",
-            desc: "Cargado hasta arriba con queso fundido, bacon, patatas paja y salsas especiales.",
+            desc: "Con carne de hamburguesa en vez de salchicha, queso fundido, bacon, patatas paja y salsas especiales.",
             image: hotdogLocura,
             canBeMenu: true,
           },
@@ -528,7 +528,7 @@ export const favorites = [
   {
     name: "Perrito Locura",
     description:
-      "Cargado hasta arriba con queso fundido, bacon, patatas paja y salsas especiales.",
+      "Con carne de hamburguesa en vez de salchicha, queso fundido, bacon, patatas paja y salsas especiales.",
     price: "5,50 €",
     image: hotdogLocura,
     tag: "Nuevo",
