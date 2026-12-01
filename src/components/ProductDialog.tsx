@@ -1,5 +1,5 @@
 import { useEffect, useId } from "react";
-import { X, Phone, MessageCircle, Sparkles, Flame } from "lucide-react";
+import { X, Phone, MessageCircle, Sparkles, Flame, Bike, ShoppingBag, MapPin } from "lucide-react";
 import { BUSINESS, getWhatsAppOrderUrl } from "@/data/menu";
 
 export type Product = {
@@ -104,7 +104,39 @@ export function ProductDialog({
               </p>
             )}
 
-            <div className="mt-6 flex flex-wrap gap-2.5">
+            <div className="mt-5 rounded-xl border border-border bg-secondary/60 p-2.5 text-xs space-y-2">
+              <div className="grid grid-cols-2 gap-2">
+                <div className="flex items-center gap-2">
+                  <Bike size={15} className="text-primary shrink-0" />
+                  <div>
+                    <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                      Domicilio
+                    </div>
+                    <div className="font-bold text-primary">
+                      {BUSINESS.deliveryPrice}
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 border-l border-border pl-2.5">
+                  <ShoppingBag size={15} className="text-emerald-500 shrink-0" />
+                  <div>
+                    <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                      Recoger
+                    </div>
+                    <div className="font-bold text-emerald-500">Gratis</div>
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center gap-1.5 border-t border-border/80 pt-2 text-[11px] text-muted-foreground">
+                <MapPin size={12} className="text-primary shrink-0" />
+                <span>
+                  Fuera de Torremolinos: pedido mínimo{" "}
+                  <strong className="text-foreground">{BUSINESS.deliveryOutsideMin}</strong>
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2.5">
               <a
                 href={BUSINESS.phoneHref}
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-glow hover:bg-primary-glow transition-colors"

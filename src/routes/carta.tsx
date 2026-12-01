@@ -13,6 +13,7 @@ import {
   X,
   Phone,
   Bike,
+  MapPin,
 } from "lucide-react";
 import logo from "@/assets/logo.png";
 import {
@@ -216,14 +217,24 @@ function PromoStrip() {
           </p>
         </div>
 
-        <a
-          href={BUSINESS.phoneHref}
-          className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-background/80 px-4 py-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider hover:border-primary hover:text-primary transition-colors"
-        >
-          <Bike size={15} className="text-primary" />
-          <span>{BUSINESS.deliveryText}</span>
-          <span className="text-primary">· {BUSINESS.phoneDisplay}</span>
-        </a>
+        <div className="flex flex-col sm:flex-row items-center gap-2">
+          <a
+            href={BUSINESS.phoneHref}
+            className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-primary/40 bg-background/85 px-3.5 py-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider hover:border-primary transition-colors"
+          >
+            <Bike size={15} className="text-primary" />
+            <span>A domicilio</span>
+            <span className="rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-extrabold text-primary-foreground shadow-glow">
+              {BUSINESS.deliveryPrice}
+            </span>
+            <span className="text-primary">· {BUSINESS.phoneDisplay}</span>
+          </a>
+          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-card/90 px-3 py-1.5 text-[11px] font-semibold text-muted-foreground">
+            <MapPin size={12} className="text-primary shrink-0" />
+            Fuera de Torremolinos: mín.{" "}
+            <strong className="text-foreground">{BUSINESS.deliveryOutsideMin}</strong>
+          </span>
+        </div>
       </div>
     </section>
   );
@@ -479,14 +490,14 @@ function ExtrasCard({ extra }: { extra: MenuExtra }) {
 function FinalCta() {
   return (
     <section className="relative overflow-hidden rounded-3xl bg-grain text-primary-foreground p-8 md:p-14 text-center">
-      <span className="inline-flex items-center gap-2 rounded-full bg-black/30 px-4 py-1 text-xs font-bold uppercase tracking-widest">
-        <Bike size={14} /> {BUSINESS.deliveryText}
+      <span className="inline-flex items-center gap-2 rounded-full bg-black/35 px-4 py-1.5 text-xs font-bold uppercase tracking-widest">
+        <Bike size={14} /> {BUSINESS.deliveryText} · Solo {BUSINESS.deliveryPrice}
       </span>
       <h2 className="mt-4 font-display text-4xl md:text-5xl">
         ¿Listo para pedir?
       </h2>
       <p className="mt-3 max-w-xl mx-auto opacity-90">
-        Llámanos para pedir a domicilio o pásate por {BUSINESS.addressLine1} en Torremolinos. Te esperamos con la plancha encendida.
+        Llámanos para pedir a domicilio ({BUSINESS.deliveryPrice}; fuera de Torremolinos pedido mínimo {BUSINESS.deliveryOutsideMin}) o recógelo gratis en {BUSINESS.addressLine1}, Torremolinos.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <a

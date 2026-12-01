@@ -36,9 +36,15 @@ export function Footer() {
             <Phone size={15} className="text-primary" />
             {BUSINESS.phoneDisplay}
           </a>
-          <span className="inline-flex items-center gap-1.5 text-primary font-semibold">
+          <span className="inline-flex flex-wrap items-center justify-center gap-1.5 text-primary font-semibold">
             <Bike size={15} />
             {BUSINESS.deliveryText}
+            <span className="rounded-full bg-primary/20 border border-primary/40 px-2 py-0.5 text-xs font-extrabold text-primary">
+              {BUSINESS.deliveryPrice}
+            </span>
+            <span className="text-xs font-normal text-white/70">
+              (Fuera de Torremolinos mín. {BUSINESS.deliveryOutsideMin})
+            </span>
           </span>
         </div>
 

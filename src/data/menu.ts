@@ -59,6 +59,8 @@ export const BUSINESS = {
   addressLine2: "Torremolinos, Málaga",
   schedule: "Todos los días · 19:00 – 02:00",
   deliveryText: "Hacemos pedidos a domicilio",
+  deliveryPrice: "2,00 €",
+  deliveryOutsideMin: "25,00 €",
   menuUpgradePrice: "+3,00 €",
   menuUpgradeDesc: "Cualquier plato en Menú: incluye patatas y bebida",
 } as const;

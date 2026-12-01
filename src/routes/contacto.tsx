@@ -8,6 +8,7 @@ import {
   Phone,
   MessageCircle,
   Bike,
+  ShoppingBag,
 } from "lucide-react";
 import { BUSINESS, getWhatsAppOrderUrl } from "@/data/menu";
 
@@ -114,34 +115,75 @@ function Contacto() {
           <div className="lg:col-span-2 space-y-6">
             {/* Tarjeta Pedidos a Domicilio y Teléfono */}
             <div className="relative overflow-hidden rounded-3xl border border-primary/40 bg-gradient-to-br from-primary/15 via-card to-card p-7 shadow-card">
-              <div className="flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-primary font-bold">
-                <Bike size={15} />
-                {BUSINESS.deliveryText}
-              </div>
-              <a
-                href={BUSINESS.phoneHref}
-                className="mt-4 block font-display text-4xl md:text-5xl leading-none hover:text-primary transition-colors"
-              >
-                {BUSINESS.phoneDisplay}
-              </a>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Llámanos o escríbenos por WhatsApp para pedir a domicilio o para recoger sin esperas.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2.5">
+              <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-primary/20 blur-2xl" />
+              <div className="relative">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 text-xs uppercase tracking-[0.22em] text-primary font-bold">
+                    <Bike size={15} />
+                    Pedidos a domicilio
+                  </div>
+                  <span className="rounded-full bg-primary px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-primary-foreground shadow-glow">
+                    Envío {BUSINESS.deliveryPrice}
+                  </span>
+                </div>
+
                 <a
                   href={BUSINESS.phoneHref}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-glow hover:bg-primary-glow transition-colors"
+                  className="mt-4 block font-display text-4xl md:text-5xl leading-none hover:text-primary transition-colors"
                 >
-                  <Phone size={15} /> Llamar
+                  {BUSINESS.phoneDisplay}
                 </a>
-                <a
-                  href={getWhatsAppOrderUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-primary/40 bg-background/60 px-4 py-2.5 text-xs font-bold uppercase tracking-wider hover:border-primary hover:text-primary transition-colors"
-                >
-                  <MessageCircle size={15} /> WhatsApp
-                </a>
+
+                <div className="mt-4 rounded-2xl border border-border/80 bg-background/50 p-3 text-xs space-y-2.5">
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="flex items-center gap-2">
+                      <Bike size={15} className="text-primary shrink-0" />
+                      <div>
+                        <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                          A domicilio
+                        </div>
+                        <div className="font-bold text-primary">
+                          {BUSINESS.deliveryPrice}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 border-l border-border pl-2.5">
+                      <ShoppingBag size={15} className="text-emerald-500 shrink-0" />
+                      <div>
+                        <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                          En el local
+                        </div>
+                        <div className="font-bold text-emerald-500">Gratis</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 border-t border-border/80 pt-2.5">
+                    <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                      <MapPin size={13} className="text-primary shrink-0" />
+                      Fuera de Torremolinos
+                    </span>
+                    <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-[11px] font-bold text-primary">
+                      Mín. {BUSINESS.deliveryOutsideMin}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-5 flex flex-wrap gap-2.5">
+                  <a
+                    href={BUSINESS.phoneHref}
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-glow hover:bg-primary-glow transition-colors"
+                  >
+                    <Phone size={15} /> Llamar
+                  </a>
+                  <a
+                    href={getWhatsAppOrderUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-primary/40 bg-background/60 px-4 py-2.5 text-xs font-bold uppercase tracking-wider hover:border-primary hover:text-primary transition-colors"
+                  >
+                    <MessageCircle size={15} /> WhatsApp
+                  </a>
+                </div>
               </div>
             </div>
 

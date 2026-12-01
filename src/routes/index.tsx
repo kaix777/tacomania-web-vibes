@@ -8,6 +8,7 @@ import {
   Phone,
   Bike,
   Sparkles,
+  MapPin,
 } from "lucide-react";
 import heroImg from "@/assets/taco-real-1.jpg";
 import logo from "@/assets/logo.png";
@@ -111,34 +112,74 @@ function Index() {
       </section>
 
       {/* BANNER DOMICILIO Y MENÚ */}
-      <section className="border-b border-primary/20 bg-secondary">
-        <div className="mx-auto max-w-6xl px-4 py-5 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-primary/15 text-primary">
-              <Bike size={20} />
-            </span>
-            <div>
-              <p className="font-bold text-sm uppercase tracking-wider">
-                {BUSINESS.deliveryText}
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Pide al {BUSINESS.phoneDisplay} o recógelo en {BUSINESS.addressLine1}
-              </p>
+      <section className="border-b border-primary/20 bg-secondary/70">
+        <div className="mx-auto max-w-6xl px-4 py-6 grid md:grid-cols-2 gap-4">
+          <a
+            href={BUSINESS.phoneHref}
+            className="group relative overflow-hidden rounded-2xl border border-primary/40 bg-gradient-to-br from-primary/15 via-card to-card p-5 shadow-card hover:-translate-y-0.5 hover:border-primary hover:shadow-glow transition-all"
+          >
+            <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-primary/25 blur-2xl" />
+            <div className="relative flex items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-glow group-hover:scale-105 transition-transform">
+                  <Bike size={22} />
+                </span>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="font-display text-2xl leading-none tracking-wide">
+                      Te lo llevamos a casa
+                    </p>
+                    <span className="rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-primary-foreground shadow-glow">
+                      Envío {BUSINESS.deliveryPrice}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
+                    Torremolinos · Recoger en local{" "}
+                    <strong className="text-foreground">gratis</strong>
+                  </p>
+                  <p className="mt-1.5 inline-flex items-center gap-1 rounded-full border border-primary/25 bg-background/70 px-2.5 py-0.5 text-[11px] font-semibold text-foreground/90">
+                    <MapPin size={11} className="text-primary shrink-0" />
+                    Fuera de Torremolinos: pedido mín.{" "}
+                    <strong className="text-primary">{BUSINESS.deliveryOutsideMin}</strong>
+                  </p>
+                </div>
+              </div>
+              <ArrowRight
+                size={18}
+                className="hidden sm:block shrink-0 text-primary group-hover:translate-x-1 transition-transform"
+              />
             </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-primary/15 text-primary">
-              <Sparkles size={20} />
-            </span>
-            <div>
-              <p className="font-bold text-sm uppercase tracking-wider text-primary">
-                Cualquier plato Menú {BUSINESS.menuUpgradePrice}
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Añade patatas fritas y bebida a tu pedido
-              </p>
+          </a>
+
+          <Link
+            to="/carta"
+            className="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-card hover:-translate-y-0.5 hover:border-primary hover:shadow-glow transition-all"
+          >
+            <div className="relative flex items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-primary/15 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                  <Sparkles size={22} />
+                </span>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="font-display text-2xl leading-none tracking-wide">
+                      Hazlo Menú
+                    </p>
+                    <span className="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-primary">
+                      {BUSINESS.menuUpgradePrice}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
+                    Cualquier plato con patatas recién hechas y bebida fría
+                  </p>
+                </div>
+              </div>
+              <ArrowRight
+                size={18}
+                className="hidden sm:block shrink-0 text-primary group-hover:translate-x-1 transition-transform"
+              />
             </div>
-          </div>
+          </Link>
         </div>
       </section>
 
